@@ -1,4 +1,4 @@
-/* The backdrops. Every one is drawn in code, so there are no image or video files to load.
+/* The backdrops. All but Earthrise are drawn in code.
    Each entry has a name and a draw(ctx, t) that paints one frame at t seconds. */
 (() => {
   const W = 720, H = 480, TAU = Math.PI * 2;
@@ -43,38 +43,19 @@
     slide(x, cloudFar(), t * 5, 1024, 260, 20); slide(x, cloudNear(), t * 14, 1440, 350, 130);
   }
 
-  /* ---- Confetti ---- */
-  const bits = (() => { const r = rng(21), cols = ['#ff4f79', '#ffc93c', '#34c3a6', '#3f8efc', '#a45bea', '#ff8a3d']; return Array.from({ length: 150 }, () => ({ x: r() * W, y: r() * 560, s: 7 + r() ** 2 * 22, v: 24 + r() * 46, w: r() * TAU, k: 1 + r() * 2.4, c: cols[r() * 6 | 0], round: r() < .3 })).sort((a, b) => a.s - b.s); })();
-  function confetti(x, t) {
-    glow(x, W / 2, H / 2, 480, [[0, '#fffdf8'], [.6, '#ffeef0'], [1, '#ffd9e2']]);
-    for (const b of bits) {
-      const y = (b.y + t * b.v * (0.5 + b.s / 24)) % 560 - 40, px = b.x + Math.sin(t * b.k * .7 + b.w) * 22;
-      x.save(); x.translate(px, y); x.rotate(b.w + t * b.k * .6); x.scale(1, Math.cos(t * b.k * 1.7 + b.w)); x.fillStyle = b.c;
-      if (b.round) { x.beginPath(); x.arc(0, 0, b.s * .55, 0, TAU); x.fill(); } else x.fillRect(-b.s / 2, -b.s * .3, b.s, b.s * .6);
-      x.restore();
+  /* ---- Color Dots: staggered rows, breathing slowly ---- */
+  const paints = ['#f4587a', '#2f7fd1', '#ffc43d', '#37b89a', '#8f63d2', '#ff8b4a', '#9ad1f0', '#f7b6c8', '#2d4a7c'];
+  function dots(x, t) {
+    x.fillStyle = '#fffdf9'; x.fillRect(0, 0, W, H);
+    for (let row = 0; row < 7; row++) for (let col = -1; col < 9; col++) {
+      const px = col * 92 + (row % 2) * 46 + 30, py = row * 80 + 4, k = (col + 1) * 5 + row * 7;
+      x.fillStyle = paints[k % paints.length]; x.beginPath(); x.arc(px, py, 27 + Math.sin(t * .9 + k) * 2.5, 0, TAU); x.fill();
     }
   }
 
-  /* ---- Saturn: a ringed planet over an icy moon ---- */
-  const space = once(() => {
-    const [c, x] = sheet(), r = rng(8), n = noise(5);
-    x.fillStyle = '#04040b'; x.fillRect(0, 0, W, H);
-    x.globalAlpha = .5; x.drawImage(pixels(240, 160, (u, v) => { const d = smooth(.45, .85, n(u * 5, v * 4, 64)); return [d * 90, d * 45, d * 130]; }), 0, 0, W, H); x.globalAlpha = 1;
-    for (let i = 0; i < 420; i++) { x.fillStyle = `rgba(255,${230 + r() * 25 | 0},${210 + r() * 45 | 0},${.25 + r() * .75})`; const s = r() ** 6 * 2.2 + .6; x.fillRect(r() * W, r() * H, s, s); }
-    const ring = front => { x.save(); x.translate(455, 175); x.rotate(-.34); x.scale(1, .24); for (let i = 150; i < 262; i += 1.3) { const gap = i > 214 && i < 222; const d = n(i * .13, 2, 200, 3); x.strokeStyle = `rgba(${226 - d * 40 | 0},${200 - d * 46 | 0},${160 - d * 40 | 0},${gap ? .06 : .25 + d * .7})`; x.lineWidth = 1.5; x.beginPath(); x.arc(0, 0, i, front ? 0 : Math.PI, front ? Math.PI : TAU); x.stroke(); } x.restore(); };
-    ring(false);
-    x.save(); x.beginPath(); x.arc(455, 175, 112, 0, TAU); x.clip(); x.translate(455, 175); x.rotate(-.34);
-    for (let y = -120; y < 120; y++) { const d = n(1, y * .05 + 9, 200, 4); x.fillStyle = `rgb(${200 + d * 55 | 0},${160 + d * 60 | 0},${100 + d * 62 | 0})`; x.fillRect(-120, y, 240, 2); }
-    x.rotate(.34); x.fillStyle = fade(x.createRadialGradient(-52, -44, 20, -20, -16, 158), [[0, 'rgba(255,245,215,.28)'], [.45, 'rgba(20,8,20,.12)'], [.85, 'rgba(6,2,16,.9)'], [1, 'rgba(4,2,10,.97)']]); x.fillRect(-130, -130, 260, 260); x.restore();
-    ring(true);
-    x.drawImage(pixels(360, 90, (u, v) => { const top = .26 + n(u * 9, 3, 200, 5) * .42 - Math.sin(u * 3.1) * .22, a = v > top ? 255 : 0, h = n(u * 20, v * 6, 200, 5), h2 = n(u * 20 - .25, v * 6 - .25, 200, 5), l = clamp(.42 + (h - h2) * 3.6 - (v - top) * .25); return [60 + l * 150, 66 + l * 154, 92 + l * 160, a]; }), 0, 300, W, 180);
-    return c;
-  });
-  function saturn(x, t) {
-    x.drawImage(space(), 0, 0);
-    for (let i = 0; i < 14; i++) { const a = .5 + .5 * Math.sin(t * (1 + i % 4 * .6) + i * 2.1); x.fillStyle = `rgba(255,255,255,${a * .9})`; x.fillRect((i * 197) % W, (i * 71) % 270, 2, 2); }
-    const s = (t % 9) / .9; if (s < 1) { const px = 60 + s * 260, py = 40 + s * 90; x.strokeStyle = fade(x.createLinearGradient(px - 70, py - 24, px, py), [[0, 'rgba(255,255,255,0)'], [1, `rgba(255,255,255,${1 - s})`]]); x.lineWidth = 2; x.beginPath(); x.moveTo(px - 70, py - 24); x.lineTo(px, py); x.stroke(); }
-  }
+  /* ---- Earthrise: NASA photo by Bill Anders, Apollo 8, 1968 ---- */
+  const photo = new Image(); photo.src = 'media/earthrise.jpg';
+  function earthrise(x) { x.fillStyle = '#000'; x.fillRect(0, 0, W, H); if (photo.complete && photo.naturalWidth) x.drawImage(photo, 0, -30, 720, 540); }
 
   /* ---- City: night skyline over water ---- */
   const lamps = [];
@@ -181,6 +162,6 @@
   const flakes = (() => { const r = rng(61); return Array.from({ length: 170 }, () => [r() * W, r() * H, .8 + r() ** 3 * 5, r() * TAU]); })();
   function snow(x, t) { x.drawImage(pines(), 0, 0); for (const [a, b, s, w] of flakes) { x.fillStyle = `rgba(255,255,255,${s > 3.4 ? .55 : .92})`; x.beginPath(); x.arc((((a + Math.sin(t * .8 + w) * 16 + t * 9) % W) + W) % W, (b + t * (22 + s * 17)) % (H + 12) - 6, s, 0, TAU); x.fill(); } }
 
-  window.BACKDROPS = Object.entries({ 'Clouds': clouds, 'Confetti': confetti, 'Saturn': saturn, 'City': city, 'Aquarium': aquarium, 'Road Trip': road, 'Sunset': sunset, 'Snow Day': snow })
+  window.BACKDROPS = Object.entries({ 'Clouds': clouds, 'Color Dots': dots, 'Earthrise': earthrise, 'City': city, 'Aquarium': aquarium, 'Road Trip': road, 'Sunset': sunset, 'Snow Day': snow })
     .map(([name, draw]) => { const [canvas, ctx] = sheet(); return { name, canvas, draw: t => { ctx.globalAlpha = 1; draw(ctx, t); } }; });
 })();

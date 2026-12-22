@@ -21,7 +21,7 @@ function load(it) {                                             // a photo or vi
   }
 }
 const found = Object.fromEntries(BACKDROPS.map(b => [b.name, b]));
-const tiles = ['Clouds', 'Confetti', 'Saturn', 'City', 'Normal', 'Aquarium', 'Road Trip', 'Sunset', 'Snow Day'].map((name, i) => {
+const tiles = ['Clouds', 'Color Dots', 'Earthrise', 'City', 'Normal', 'Aquarium', 'Road Trip', 'Sunset', 'Snow Day'].map((name, i) => {
   const it = found[name] || null;
   const el = Object.assign(document.createElement('button'), { className: 'tile' });
   const c = makeCanvas(330, 220);
