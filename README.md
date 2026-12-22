@@ -4,11 +4,11 @@ A webcam booth that breaks the way the old ones did.
 
 In 2007, laptop photo booths could swap your background for a beach or an aquarium. They worked by memorizing your empty room and deleting anything that matched it. If your face was close to the colour of your wall, your face went too. This project recreates that failure on purpose.
 
-![The eight backdrops](docs/backdrops.png)
+<img width="2789" height="1286" alt="image" src="https://github.com/user-attachments/assets/ce31d0f0-0054-47f3-ada8-d7fda63a0f60" />
 
 ## Try it
 
-Open the live page in Chrome on a computer and allow the camera. Pick a backdrop, then **move around**: it only breaks when you do.
+Open the live page in Chrome on a computer and allow the camera. Pick a backdrop, then **move around**: it only "breaks" when you do.
 
 To run it yourself, serve the folder and open it in a browser. There's nothing to build or install.
 
@@ -50,4 +50,6 @@ Concept, art direction and testing by [Eliana Barbosa](https://github.com/eliana
 
 Person and face detection use [MediaPipe](https://github.com/google-ai-edge/mediapipe).
 
-Inspired by Apple's Photo Booth. Not affiliated with or endorsed by Apple, and no Apple images or sounds are included.
+## Credits
+
+Inspired by Photo Booth, made by Apple. This project is not affiliated with or endorsed by Apple.
