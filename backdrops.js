@@ -162,6 +162,6 @@
   const flakes = (() => { const r = rng(61); return Array.from({ length: 170 }, () => [r() * W, r() * H, .8 + r() ** 3 * 5, r() * TAU]); })();
   function snow(x, t) { x.drawImage(pines(), 0, 0); for (const [a, b, s, w] of flakes) { x.fillStyle = `rgba(255,255,255,${s > 3.4 ? .55 : .92})`; x.beginPath(); x.arc((((a + Math.sin(t * .8 + w) * 16 + t * 9) % W) + W) % W, (b + t * (22 + s * 17)) % (H + 12) - 6, s, 0, TAU); x.fill(); } }
 
-  window.BACKDROPS = Object.entries({ 'Clouds': clouds, 'Color Dots': dots, 'Earthrise': earthrise, 'City': city, 'Aquarium': aquarium, 'Road Trip': road, 'Sunset': sunset, 'Snow Day': snow })
+  window.BACKDROPS = Object.entries({ 'Clouds': media/Clouds.png, 'Color Dots': media/Color-Dots.png, 'Earthrise': media/Earthrise.png, 'Eiffel Tower': media/Eiffel-Tower.mp4, 'Fish': media/Fish.mp4, 'Rollercoaster': media/Rollercoaster.mp4, 'Sunset': media/Sunset.mp4, 'Yosemite': media/Yosemite.mp4 })
     .map(([name, draw]) => { const [canvas, ctx] = sheet(); return { name, canvas, draw: t => { ctx.globalAlpha = 1; draw(ctx, t); } }; });
 })();
