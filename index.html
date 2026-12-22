@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>photob00th</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="style.css">
+<meta name="description" content="A 2000s webcam booth that breaks the way the old ones did.">
+</head>
+<body>
+<main>
+  <header>
+    <h1>photob00th</h1>
+    <button class="btn" id="full">Full Screen</button>
+  </header>
+  <div id="stage">
+    <canvas id="out" width="1080" height="720"></canvas>
+    <div id="grid"></div>
+    <div id="viewer" hidden>
+      <div id="shot"></div>
+      <div id="actions">
+        <button class="btn" id="copy">Copy</button>
+        <button class="btn" id="save">Save</button>
+        <span class="gap" id="note" role="status"></span>
+        <button class="btn" id="trash">Delete</button>
+        <button class="btn" id="done">Done</button>
+      </div>
+    </div>
+    <div id="count"></div>
+    <div id="msg">Starting…</div>
+    <div id="flash"></div>
+  </div>
+  <div id="strip" aria-label="Your shots, click one to open it"></div>
+  <footer>
+    <div class="seg" id="modes">
+      <button data-mode="four" aria-pressed="false" aria-label="Four quick photos" title="Four quick photos"><svg viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 2h16v12H2zM10 2v12M2 8h16"/></svg></button>
+      <button data-mode="photo" aria-pressed="true" aria-label="One photo" title="One photo"><svg viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 2h16v12H2z"/></svg></button>
+      <button data-mode="video" aria-pressed="false" aria-label="Video" title="Video"><svg viewBox="0 0 20 16" fill="currentColor"><path d="M1 3h12v10H1zM14 7l5-3v8l-5-3z"/></svg></button>
+    </div>
+    <button id="shoot" aria-label="Take photo" disabled></button>
+    <div class="right">
+      <label class="btn" id="own" hidden>Add Yours<input id="file" type="file" accept="image/*,video/*"></label>
+      <button class="btn" id="effects" aria-expanded="true">Effects</button>
+    </div>
+  </footer>
+</main>
+
+<!-- Finds the person in each frame. Runs on your computer; video is never uploaded. -->
+<script async src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation@0.1.1675465747/selfie_segmentation.js"></script>
+<script async src="https://cdn.jsdelivr.net/npm/@mediapipe/face_detection@0.4.1646425229/face_detection.js"></script>
+<script src="backdrops.js"></script>
+<script src="effect.js"></script>
+<script src="booth.js"></script>
+</body>
+</html>
